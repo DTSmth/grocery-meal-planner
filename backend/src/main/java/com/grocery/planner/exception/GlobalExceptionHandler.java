@@ -43,6 +43,12 @@ public class GlobalExceptionHandler {
                 .body(new ErrorResponse("AI_UNAVAILABLE", "AI service temporarily unavailable", Instant.now()));
     }
 
+    @ExceptionHandler(GroceryAppException.class)
+    public ResponseEntity<ErrorResponse> handleAppError(GroceryAppException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(new ErrorResponse("BAD_REQUEST", e.getMessage(), Instant.now()));
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ErrorResponse> handleBadArg(IllegalArgumentException e) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)

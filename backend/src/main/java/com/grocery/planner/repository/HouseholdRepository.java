@@ -26,5 +26,6 @@ public interface HouseholdRepository extends JpaRepository<Household, UUID> {
     """)
     Optional<HouseholdMember> findMembershipByUserId(@Param("userId") UUID userId);
 
-    boolean existsByIdAndMembersIdUserId(UUID householdId, UUID userId);
+    @Query("SELECT COUNT(hm) > 0 FROM HouseholdMember hm WHERE hm.household.id = :householdId AND hm.id.userId = :userId")
+    boolean existsByIdAndMembersIdUserId(@Param("householdId") UUID householdId, @Param("userId") UUID userId);
 }
