@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import React, { createContext, useContext, useState, useCallback } from 'react'
 import { authApi } from '../api'
 
 const AuthContext = createContext(null)
@@ -38,10 +38,10 @@ export function AuthProvider({ children }) {
     setToken(newToken)
   }, [])
 
-  return (
-    <AuthContext.Provider value={{ token, user, login, register, logout, updateToken, isAuthenticated: !!token }}>
-      {children}
-    </AuthContext.Provider>
+  return React.createElement(
+    AuthContext.Provider,
+    { value: { token, user, login, register, logout, updateToken, isAuthenticated: !!token } },
+    children
   )
 }
 
